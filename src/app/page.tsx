@@ -2,67 +2,70 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Building2,
-  Hammer,
-  Layers,
+  PackageCheck,
+  KeyRound,
   ShieldCheck,
   CheckCircle2,
   MapPin,
   Ruler,
+  Phone,
+  MessageCircle,
 } from "lucide-react";
 import { getAllProjects } from "@/lib/projects";
+import { COMPANY_INFO } from "@/lib/company";
 import ArchitecturalReveal from "@/components/motion/ArchitecturalReveal";
 
 const services = [
   {
     icon: Building2,
-    title: "Residential Construction",
+    title: "Building Construction",
     description:
-      "Ground-up execution of apartments, maisonettes, penthouses, and private residences built to strict structural engineering standards.",
+      "End-to-end structural execution, site engineering, and residential or commercial builds delivered to strict quality standards.",
   },
   {
-    icon: Hammer,
-    title: "Renovations & Remodeling",
+    icon: PackageCheck,
+    title: "Procurement",
     description:
-      "Structural upgrades, facade transformations, and full interior gut-renovations that modernize aging properties.",
+      "Reliable sourcing and supply of quality building materials, fittings, and project essentials for disciplined cost and timeline control.",
   },
   {
-    icon: Layers,
-    title: "Commercial & Fit-Outs",
+    icon: KeyRound,
+    title: "Property Sales",
     description:
-      "Functional, high-durability commercial spaces, retail shells, and executive offices engineered for long-term value.",
+      "Curated property sales and client advisory—including active residential opportunities such as AVO Residences in Oniru, Victoria Island.",
   },
   {
     icon: ShieldCheck,
-    title: "Turnkey Project Delivery",
+    title: "Milestone Accountability",
     description:
-      "End-to-end site supervision, milestone transparency, and progress reporting for local and global clients.",
+      "Stage-by-stage progress updates and clear reporting so local and international clients stay informed from start to finish.",
   },
 ];
 
 const deliveryStandards = [
   {
     step: "01",
-    title: "Site Assessment & Scope",
+    title: "Scope & Brief Alignment",
     detail:
-      "Detailed site evaluation, architectural review, and clear scope definition before mobilization.",
+      "Clear review of your construction scope, material procurement needs, or property purchase goals.",
   },
   {
     step: "02",
-    title: "Structural Execution",
+    title: "Procurement & Mobilization",
     detail:
-      "Reinforced structural engineering, certified materials, and stage-by-stage quality inspections.",
+      "Coordinated sourcing of verified materials and structured mobilization across active workstreams.",
   },
   {
     step: "03",
     title: "Milestone Reporting",
     detail:
-      "Photo and progress documentation at every construction stage—ideal for clients following from anywhere.",
+      "Photo and progress documentation at every stage—built for clients following locally or abroad.",
   },
   {
     step: "04",
-    title: "Precision Handover",
+    title: "Handover & Closing",
     detail:
-      "Thorough finishing checks, building systems verification, and clear project handover.",
+      "Quality verification, final walkthroughs, and smooth project or property handover.",
   },
 ];
 
@@ -94,7 +97,7 @@ export default async function HomePage() {
           <ArchitecturalReveal>
             <div className="inline-flex items-center gap-2 border border-brass/40 bg-brass/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-brass mb-6">
               <span className="w-2 h-2 bg-brass inline-block" />
-              Real Estate Development & Construction
+              Real Estate Value Chain • Est. {COMPANY_INFO.established}
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] max-w-4xl">
@@ -103,12 +106,15 @@ export default async function HomePage() {
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed">
-              Tiwani Concepts showcases residential developments, construction
-              execution, and real estate projects—designed for clear visibility
-              and accessible to clients around the globe.
+              Started in {COMPANY_INFO.established}, Tiwani Concepts specializes
+              across the real estate value chain—covering{" "}
+              <strong className="text-white">building construction</strong>,{" "}
+              <strong className="text-white">procurement</strong>, and{" "}
+              <strong className="text-white">property sales</strong> for clients
+              at home and around the globe.
             </p>
 
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
+            <div className="mt-10 flex flex-col sm:flex-row flex-wrap gap-4">
               <Link
                 href="/projects"
                 className="inline-flex items-center justify-center gap-2 bg-brass hover:bg-brass-dark text-obsidian font-semibold px-7 py-4 text-sm uppercase tracking-wider transition-colors"
@@ -116,6 +122,15 @@ export default async function HomePage() {
                 View Active Project
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
+              <a
+                href={COMPANY_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 border border-brass/60 hover:bg-brass/10 text-brass font-semibold px-7 py-4 text-sm uppercase tracking-wider transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp {COMPANY_INFO.phoneDisplay}
+              </a>
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-brass text-white hover:text-brass font-semibold px-7 py-4 text-sm uppercase tracking-wider transition-colors"
@@ -128,25 +143,27 @@ export default async function HomePage() {
           <ArchitecturalReveal delay={0.15}>
             <div className="mt-16 pt-10 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-8">
               <div>
-                <p className="font-display text-3xl font-bold text-brass">100%</p>
+                <p className="font-display text-3xl font-bold text-brass">
+                  Dec 2024
+                </p>
                 <p className="text-xs uppercase tracking-wider text-gray-400 mt-1">
-                  Milestone Documentation
+                  Company Founded
                 </p>
               </div>
               <div>
                 <p className="font-display text-3xl font-bold text-white">
-                  Turnkey
+                  3 Pillars
                 </p>
                 <p className="text-xs uppercase tracking-wider text-gray-400 mt-1">
-                  Structure to Finish
+                  Build • Procure • Sell
                 </p>
               </div>
               <div>
                 <p className="font-display text-3xl font-bold text-white">
-                  Global Reach
+                  100%
                 </p>
                 <p className="text-xs uppercase tracking-wider text-gray-400 mt-1">
-                  Discoverable Worldwide
+                  Milestone Visibility
                 </p>
               </div>
               <div>
@@ -280,10 +297,10 @@ export default async function HomePage() {
           <ArchitecturalReveal>
             <div className="max-w-2xl mb-14">
               <p className="text-xs font-semibold uppercase tracking-widest text-brass-dark">
-                What We Execute
+                Real Estate Value Chain
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-obsidian mt-2">
-                Comprehensive Building & Development Capabilities
+                Construction, Procurement & Property Sales
               </h2>
             </div>
           </ArchitecturalReveal>
@@ -352,14 +369,14 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-brass">
-              Get in Touch
+              Get in Touch • {COMPANY_INFO.phoneDisplay}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2">
               Connect With Tiwani Concepts
             </h2>
             <p className="mt-4 text-sm sm:text-base text-gray-300 leading-relaxed">
-              Reach out regarding AVO Residences or to discuss upcoming
-              residential, renovation, or commercial development plans.
+              Reach out regarding AVO Residences, building construction,
+              procurement, or property sales inquiries.
             </p>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-300">
               <span className="inline-flex items-center gap-1.5">
@@ -373,13 +390,22 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 bg-brass hover:bg-brass-dark text-obsidian font-semibold px-8 py-4 text-sm uppercase tracking-wider transition-colors shrink-0"
-          >
-            Contact Us
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-wrap gap-4 shrink-0">
+            <a
+              href={COMPANY_INFO.phoneHref}
+              className="inline-flex items-center gap-2 border border-white/25 hover:border-brass text-white hover:text-brass font-semibold px-6 py-4 text-sm uppercase tracking-wider transition-colors"
+            >
+              <Phone className="w-4 h-4 text-brass" />
+              Call {COMPANY_INFO.phoneDisplay}
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-brass hover:bg-brass-dark text-obsidian font-semibold px-8 py-4 text-sm uppercase tracking-wider transition-colors"
+            >
+              Contact Us
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

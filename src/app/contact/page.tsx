@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import { Mail, Globe, ShieldCheck, Clock } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MessageCircle,
+  Globe,
+  ShieldCheck,
+  Clock,
+} from "lucide-react";
+import { COMPANY_INFO } from "@/lib/company";
 import ConsultationForm from "@/components/forms/ConsultationForm";
 import ArchitecturalReveal from "@/components/motion/ArchitecturalReveal";
 
 export const metadata: Metadata = {
   title: "Contact & Consultations",
   description:
-    "Request a construction consultation, renovation review, or project assessment with Tiwani Concepts across Lagos, Nigeria and worldwide.",
+    "Connect with Tiwani Concepts via phone, WhatsApp (0802 835 5738), or inquiry form for building construction, procurement, and property sales.",
 };
 
 export default function ContactPage() {
@@ -17,15 +25,15 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ArchitecturalReveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-brass">
-              Direct Engagement
+              Direct Engagement • Est. {COMPANY_INFO.established}
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold mt-2">
               Start a Conversation With Tiwani Concepts
             </h1>
             <p className="mt-4 text-base text-gray-300 max-w-2xl leading-relaxed">
-              Whether you are commissioning a new build, planning a structural
-              renovation, or coordinating remotely from abroad, share your
-              project details to arrange a site walkthrough or virtual call.
+              Whether you are inquiring about AVO Residences, building
+              construction, material procurement, or property sales, reach out
+              by phone, WhatsApp, or the inquiry form below.
             </p>
           </ArchitecturalReveal>
         </div>
@@ -47,22 +55,50 @@ export default function ContactPage() {
                 Service-Area Delivery Model
               </h2>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Tiwani Concepts operates as a service-area construction and
-                real estate project team rather than a public walk-in
-                storefront. Client meetings and inspections are scheduled directly
-                at project sites or via virtual consultation.
+                Tiwani Concepts operates across the real estate value chain—building
+                construction, procurement, and property sales—as a service-area
+                team rather than a public walk-in storefront. Inspections and
+                consultations are scheduled directly by appointment.
               </p>
 
               <div className="space-y-4 pt-2 border-t border-sand text-sm">
+                <div className="flex items-start gap-3">
+                  <Phone className="w-4 h-4 text-brass-dark shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold text-obsidian">Phone</p>
+                    <a
+                      href={COMPANY_INFO.phoneHref}
+                      className="text-gray-600 hover:text-obsidian font-medium"
+                    >
+                      {COMPANY_INFO.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MessageCircle className="w-4 h-4 text-brass-dark shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold text-obsidian">WhatsApp</p>
+                    <a
+                      href={COMPANY_INFO.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-600 hover:text-obsidian font-medium"
+                    >
+                      Chat on WhatsApp ({COMPANY_INFO.phoneDisplay})
+                    </a>
+                  </div>
+                </div>
+
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-brass-dark shrink-0 mt-1" />
                   <div>
                     <p className="font-semibold text-obsidian">Email</p>
                     <a
-                      href="mailto:info@tiwaniconcepts.com"
+                      href={`mailto:${COMPANY_INFO.email}`}
                       className="text-gray-600 hover:text-obsidian"
                     >
-                      info@tiwaniconcepts.com
+                      {COMPANY_INFO.email}
                     </a>
                   </div>
                 </div>

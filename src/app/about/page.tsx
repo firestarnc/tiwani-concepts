@@ -2,71 +2,68 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Building2,
+  PackageCheck,
+  KeyRound,
   CheckCircle2,
   Camera,
-  FileCheck2,
-  ShieldCheck,
-  Globe,
+  Phone,
+  MessageCircle,
 } from "lucide-react";
+import { COMPANY_INFO } from "@/lib/company";
 import ArchitecturalReveal from "@/components/motion/ArchitecturalReveal";
 
 export const metadata: Metadata = {
-  title: "About & Standards",
+  title: "About & Real Estate Value Chain",
   description:
-    "Discover Tiwani Concepts' construction standards, milestone reporting workflow, and service-area operating model for local and global clients.",
+    "Founded in December 2024, Tiwani Concepts specializes across the real estate value chain: building construction, procurement, and property sales.",
 };
 
-const standardsPillars = [
+const valueChainPillars = [
   {
-    icon: FileCheck2,
-    title: "Clear Scope & Specification Discipline",
+    icon: Building2,
+    title: "Building Construction",
     description:
-      "Every build starts with defined deliverables, material standards, and transparent project phases so expectations stay aligned from day one.",
+      "End-to-end structural execution, site engineering, renovations, and turnkey residential and commercial builds delivered to strict quality standards.",
   },
   {
-    icon: ShieldCheck,
-    title: "Structural & Finishing Quality",
+    icon: PackageCheck,
+    title: "Procurement",
     description:
-      "We prioritize durable structural execution, reliable mechanical and electrical systems, and clean interior and exterior finishes built to hold value.",
+      "Strategic sourcing and supply of certified construction materials, MEP fittings, architectural finishes, and building equipment for cost and quality control.",
   },
   {
-    icon: Camera,
-    title: "Stage-by-Stage Milestone Reporting",
+    icon: KeyRound,
+    title: "Property Sales",
     description:
-      "Clients receive structured progress updates and visual documentation across key construction stages—making it easy to track work remotely or on-site.",
-  },
-  {
-    icon: Globe,
-    title: "Global Discovery, Local Execution",
-    description:
-      "Built for clients searching from anywhere in the world who want a verifiable, responsive project showcase without relying on word-of-mouth alone.",
+      "Direct residential property sales and advisory—connecting buyers and investors with curated developments such as AVO Residences in Oniru, Victoria Island.",
   },
 ];
 
 const milestoneWorkflow = [
   {
     phase: "01",
-    title: "Brief & Feasibility Review",
+    title: "Scope & Acquisition Brief",
     summary:
-      "We review your project goals, property corridor, timeline, and desired build or renovation scope.",
+      "We align on your construction brief, procurement requirements, or property purchase goals.",
   },
   {
     phase: "02",
-    title: "Mobilization & Substructure",
+    title: "Procurement & Mobilization",
     summary:
-      "Site preparation, foundation engineering, and initial structural milestones are executed and logged.",
+      "Verified materials, specifications, and site teams are mobilized with clear cost and schedule visibility.",
   },
   {
     phase: "03",
-    title: "Superstructure & Services",
+    title: "Execution & Stage Reporting",
     summary:
-      "Framing, slabs, roofing, plumbing, electrical conduits, and core building systems move forward with stage checks.",
+      "Construction and finishing milestones are documented with regular photo and progress updates.",
   },
   {
     phase: "04",
-    title: "Finishing & Handover",
+    title: "Handover & Closing",
     summary:
-      "Interior and exterior finishes, fixtures, and final walkthrough checks are completed before handover.",
+      "Final quality inspection, property closing documentation, and smooth handover.",
   },
 ];
 
@@ -87,46 +84,48 @@ export default function AboutPage() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ArchitecturalReveal>
-            <p className="text-xs font-semibold uppercase tracking-widest text-brass">
-              About Tiwani Concepts
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mt-2 max-w-4xl leading-tight">
-              Built on Accountability,{" "}
-              <span className="text-brass">Visible Progress</span> & Craft
+            <div className="inline-flex items-center gap-2 border border-brass/40 bg-brass/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-brass mb-5">
+              Established {COMPANY_INFO.established}
+            </div>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mt-1 max-w-4xl leading-tight">
+              Operating Across the{" "}
+              <span className="text-brass">Real Estate Value Chain</span>
             </h1>
             <p className="mt-5 text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed">
-              Tiwani Concepts exists so prospective clients and real estate
-              partners can inspect real project work directly, verify build
-              standards clearly, and engage with confidence from anywhere in the
-              world.
+              Started in {COMPANY_INFO.established}, Tiwani Concepts integrates{" "}
+              <strong className="text-white">building construction</strong>,{" "}
+              <strong className="text-white">procurement</strong>, and{" "}
+              <strong className="text-white">property sales</strong>—giving
+              clients and property buyers a single accountable partner from
+              groundbreaking to ownership.
             </p>
           </ArchitecturalReveal>
         </div>
       </section>
 
-      {/* 2. Standards & Capabilities */}
+      {/* 2. The Three Value Chain Pillars */}
       <section className="py-20 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ArchitecturalReveal>
           <div className="max-w-2xl mb-14">
             <p className="text-xs font-semibold uppercase tracking-widest text-brass-dark">
-              Our Standards
+              Core Specialization
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-obsidian mt-2">
-              How We Approach Every Development
+              Three Pillars of the Real Estate Value Chain
             </h2>
           </div>
         </ArchitecturalReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {standardsPillars.map((pillar, index) => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {valueChainPillars.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
               <ArchitecturalReveal key={pillar.title} delay={index * 0.08}>
-                <div className="bg-white border border-sand p-7 h-full">
-                  <div className="w-11 h-11 bg-obsidian text-brass flex items-center justify-center mb-5">
-                    <Icon className="w-5 h-5" />
+                <div className="bg-white border border-sand p-8 h-full">
+                  <div className="w-12 h-12 bg-obsidian text-brass flex items-center justify-center mb-6">
+                    <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-obsidian">
+                  <h3 className="font-display text-xl font-bold text-obsidian">
                     {pillar.title}
                   </h3>
                   <p className="mt-3 text-sm text-gray-600 leading-relaxed">
@@ -144,16 +143,17 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ArchitecturalReveal>
             <div className="max-w-2xl mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest text-brass-dark">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brass-dark">
+                <Camera className="w-4 h-4" />
                 Milestone Reporting
-              </p>
+              </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-obsidian mt-2">
-                Clear Visibility at Every Stage
+                Transparent Progress From Start to Handover
               </h2>
               <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-                Whether you are visiting active corridors in person or
-                following a build from abroad, our milestone reporting keeps
-                progress structured and easy to review.
+                Every stage of construction, material procurement, and property
+                delivery is documented clearly so local and international
+                clients stay informed at every step.
               </p>
             </div>
           </ArchitecturalReveal>
@@ -163,7 +163,7 @@ export default function AboutPage() {
               <ArchitecturalReveal key={item.phase} delay={index * 0.08}>
                 <div className="bg-white border border-sand p-6 h-full">
                   <span className="font-display text-sm font-bold text-brass-dark">
-                    MILESTONE {item.phase}
+                    STAGE {item.phase}
                   </span>
                   <h3 className="font-display text-lg font-bold text-obsidian mt-1">
                     {item.title}
@@ -178,37 +178,58 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Service-Area Operating Model (Zero Street Address) */}
+      {/* 4. Service-Area Model & Direct Phone/WhatsApp */}
       <section className="py-20 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white border border-sand p-8 sm:p-12">
           <div className="lg:col-span-7 space-y-4">
             <p className="text-xs font-semibold uppercase tracking-widest text-brass-dark">
-              Service-Area Model
+              Service-Area Operations
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-obsidian">
-              Built for On-Site & Remote Clients Without Public Storefront Clutter
+              Direct Access Without Public Storefront Clutter
             </h2>
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
               Tiwani Concepts operates as a service-area real estate and
-              construction team rather than a public walk-in shopfront.
-              Inspections and project discussions are scheduled directly around
-              project corridors, client sites, or virtual consultations—keeping
-              private residential details strictly off public listings.
+              construction firm. Site inspections, procurement consultations,
+              and property viewings are scheduled directly by appointment—never
+              exposing private residential addresses online.
             </p>
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a
+                href={COMPANY_INFO.phoneHref}
+                className="inline-flex items-center gap-2 bg-obsidian text-white hover:text-brass text-xs font-semibold uppercase tracking-wider px-5 py-3 transition-colors"
+              >
+                <Phone className="w-4 h-4 text-brass" />
+                Call {COMPANY_INFO.phoneDisplay}
+              </a>
+              <a
+                href={COMPANY_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-brass hover:bg-brass-dark text-obsidian text-xs font-semibold uppercase tracking-wider px-5 py-3 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp Us
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-5 space-y-3.5 text-sm text-gray-700 bg-stone border border-sand p-6">
             <div className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-brass-dark shrink-0 mt-0.5" />
-              <span>Service-area coverage with no exposed home street address</span>
+              <span>Established {COMPANY_INFO.established}</span>
             </div>
             <div className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-brass-dark shrink-0 mt-0.5" />
-              <span>Discoverable online globally via tiwaniconcepts.com</span>
+              <span>
+                Building Construction, Procurement & Property Sales
+              </span>
             </div>
             <div className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-brass-dark shrink-0 mt-0.5" />
-              <span>Direct consultation scheduling via our contact desk</span>
+              <span>
+                Service-area coverage with no exposed private street address
+              </span>
             </div>
           </div>
         </div>
@@ -220,7 +241,7 @@ export default function AboutPage() {
               Next Step
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold mt-1">
-              Explore Our Active Project or Request a Consultation
+              Explore AVO Residences or Discuss Your Project
             </h2>
           </div>
           <div className="flex flex-wrap gap-4 shrink-0">
@@ -234,7 +255,7 @@ export default function AboutPage() {
               href="/contact"
               className="inline-flex items-center gap-2 bg-brass hover:bg-brass-dark text-obsidian font-semibold text-xs uppercase tracking-wider px-6 py-4 transition-colors"
             >
-              Contact Us
+              Contact Desk
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
