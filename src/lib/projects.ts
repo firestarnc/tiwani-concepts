@@ -9,6 +9,8 @@ export interface ProjectMediaItem {
   caption: string | null;
   stage: "Foundation" | "Structural" | "Finishing" | "Completed";
   sort_order: number;
+  media_type?: "image" | "video";
+  poster_url?: string | null;
 }
 
 export interface ProjectItem {
@@ -27,6 +29,134 @@ export interface ProjectItem {
   featured: boolean;
   media?: ProjectMediaItem[];
 }
+
+const R2_BASE =
+  process.env.NEXT_PUBLIC_R2_PUBLIC_URL?.replace(/\/$/, "") ||
+  "https://pub-xxxxxxxxxxxxxxxx.r2.dev";
+
+const AVO_R2_MEDIA: ProjectMediaItem[] = [
+  // Images inside tiwani_images (2.jpg – 9.jpg; keeping cover.jpeg storefront off project card)
+  {
+    id: "avo-img-2",
+    url: `${R2_BASE}/tiwani_images/2.jpg`,
+    caption: "AVO Residences — Exterior Elevation & Architectural View",
+    stage: "Structural",
+    sort_order: 1,
+    media_type: "image",
+  },
+  {
+    id: "avo-img-3",
+    url: `${R2_BASE}/tiwani_images/3.jpg`,
+    caption: "AVO Residences — Facade & Building Structure",
+    stage: "Structural",
+    sort_order: 2,
+    media_type: "image",
+  },
+  {
+    id: "avo-img-4",
+    url: `${R2_BASE}/tiwani_images/4.jpg`,
+    caption: "AVO Residences — Construction Progress",
+    stage: "Structural",
+    sort_order: 3,
+    media_type: "image",
+  },
+  {
+    id: "avo-img-5",
+    url: `${R2_BASE}/tiwani_images/5.jpg`,
+    caption: "AVO Residences — Structural & Site Execution",
+    stage: "Structural",
+    sort_order: 4,
+    media_type: "image",
+  },
+  {
+    id: "avo-img-6",
+    url: `${R2_BASE}/tiwani_images/6.jpg`,
+    caption: "AVO Residences — Interior Layout & Space",
+    stage: "Finishing",
+    sort_order: 5,
+    media_type: "image",
+  },
+  {
+    id: "avo-img-7",
+    url: `${R2_BASE}/tiwani_images/7.jpg`,
+    caption: "AVO Residences — Interior Finishing & Detailing",
+    stage: "Finishing",
+    sort_order: 6,
+    media_type: "image",
+  },
+  {
+    id: "avo-img-8",
+    url: `${R2_BASE}/tiwani_images/8.jpg`,
+    caption: "AVO Residences — Development Perspective",
+    stage: "Finishing",
+    sort_order: 7,
+    media_type: "image",
+  },
+  {
+    id: "avo-img-9",
+    url: `${R2_BASE}/tiwani_images/9.jpg`,
+    caption: "AVO Residences — Site & Surrounding Overview",
+    stage: "Finishing",
+    sort_order: 8,
+    media_type: "image",
+  },
+
+  // Videos inside tiwani_vidoes (video1.webm – video6.webm)
+  {
+    id: "avo-vid-1",
+    url: `${R2_BASE}/tiwani_vidoes/video1.webm`,
+    caption: "AVO Residences — Site & Development Walkthrough I",
+    stage: "Structural",
+    sort_order: 9,
+    media_type: "video",
+    poster_url: `${R2_BASE}/tiwani_images/2.jpg`,
+  },
+  {
+    id: "avo-vid-2",
+    url: `${R2_BASE}/tiwani_vidoes/video2.webm`,
+    caption: "AVO Residences — Site & Development Walkthrough II",
+    stage: "Structural",
+    sort_order: 10,
+    media_type: "video",
+    poster_url: `${R2_BASE}/tiwani_images/3.jpg`,
+  },
+  {
+    id: "avo-vid-3",
+    url: `${R2_BASE}/tiwani_vidoes/video3.webm`,
+    caption: "AVO Residences — Construction Progress Update III",
+    stage: "Structural",
+    sort_order: 11,
+    media_type: "video",
+    poster_url: `${R2_BASE}/tiwani_images/4.jpg`,
+  },
+  {
+    id: "avo-vid-4",
+    url: `${R2_BASE}/tiwani_vidoes/video4.webm`,
+    caption: "AVO Residences — Construction Progress Update IV",
+    stage: "Finishing",
+    sort_order: 12,
+    media_type: "video",
+    poster_url: `${R2_BASE}/tiwani_images/5.jpg`,
+  },
+  {
+    id: "avo-vid-5",
+    url: `${R2_BASE}/tiwani_vidoes/video5.webm`,
+    caption: "AVO Residences — Interior & Structural Walkthrough V",
+    stage: "Finishing",
+    sort_order: 13,
+    media_type: "video",
+    poster_url: `${R2_BASE}/tiwani_images/6.jpg`,
+  },
+  {
+    id: "avo-vid-6",
+    url: `${R2_BASE}/tiwani_vidoes/video6.webm`,
+    caption: "AVO Residences — Interior & Structural Walkthrough VI",
+    stage: "Finishing",
+    sort_order: 14,
+    media_type: "video",
+    poster_url: `${R2_BASE}/tiwani_images/7.jpg`,
+  },
+];
 
 export const FALLBACK_PROJECTS: ProjectItem[] = [
   {
@@ -49,9 +179,9 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
       "24-Hour Power Supply, Dedicated Transformer, Borehole & Water Treatment",
       "24/7 CCTV & Manned Security, 5-Star Concierge, 37 m² Gym, Fibre Optic & 30 Parking Spaces + Drivers' Bay",
     ],
-    cover_image_url: "",
+    cover_image_url: `${R2_BASE}/tiwani_images/2.jpg`,
     featured: true,
-    media: [],
+    media: AVO_R2_MEDIA,
   },
 ];
 
@@ -76,11 +206,19 @@ export async function getAllProjects(): Promise<ProjectItem[]> {
     return FALLBACK_PROJECTS;
   }
 
-  return data as ProjectItem[];
+  return (data as ProjectItem[]).map((project) => {
+    const fallback = FALLBACK_PROJECTS.find((f) => f.slug === project.slug);
+    return {
+      ...project,
+      cover_image_url:
+        project.cover_image_url || fallback?.cover_image_url || "",
+    };
+  });
 }
 
 export async function getProjectBySlug(slug: string): Promise<ProjectItem | null> {
   const supabase = getPublicSupabaseClient();
+  const fallback = FALLBACK_PROJECTS.find((p) => p.slug === slug) ?? null;
 
   if (supabase) {
     const { data: project, error } = await supabase
@@ -96,12 +234,18 @@ export async function getProjectBySlug(slug: string): Promise<ProjectItem | null
         .eq("project_id", project.id)
         .order("sort_order", { ascending: true });
 
+      const typedProject = project as ProjectItem;
+      const fetchedMedia = (media as ProjectMediaItem[]) ?? [];
+
       return {
-        ...(project as ProjectItem),
-        media: (media as ProjectMediaItem[]) ?? [],
+        ...typedProject,
+        cover_image_url:
+          typedProject.cover_image_url || fallback?.cover_image_url || "",
+        media:
+          fetchedMedia.length > 0 ? fetchedMedia : (fallback?.media ?? []),
       };
     }
   }
 
-  return FALLBACK_PROJECTS.find((p) => p.slug === slug) ?? null;
+  return fallback;
 }

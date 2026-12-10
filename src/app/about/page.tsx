@@ -16,7 +16,7 @@ import ArchitecturalReveal from "@/components/motion/ArchitecturalReveal";
 export const metadata: Metadata = {
   title: "About & Real Estate Value Chain",
   description:
-    "Founded in December 2024, Tiwani Concepts specializes across the real estate value chain: building construction, procurement, and property sales.",
+    "Tiwani Concepts specializes across the real estate value chain: building construction, procurement, and property sales.",
 };
 
 const valueChainPillars = [
@@ -70,29 +70,29 @@ const milestoneWorkflow = [
 export default function AboutPage() {
   return (
     <div className="bg-stone text-obsidian">
-      {/* 1. Hero Header */}
+      {/* 1. Hero Header with R2 Architectural Cover */}
       <section className="relative bg-obsidian text-white overflow-hidden border-b border-white/10 py-20 md:py-28">
+        <img
+          src={`${process.env.NEXT_PUBLIC_R2_PUBLIC_URL?.replace(/\/$/, "")}/tiwani_images/3.jpg`}
+          alt="Tiwani Concepts Structural Execution"
+          className="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
+          className="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/85 to-obsidian/70"
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ArchitecturalReveal>
-            <div className="inline-flex items-center gap-2 border border-brass/40 bg-brass/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-brass mb-5">
-              Established {COMPANY_INFO.established}
+            <div className="inline-flex items-center gap-2 border border-brass/40 bg-obsidian/70 backdrop-blur-sm px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-brass mb-5">
+              End-to-End Execution
             </div>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mt-1 max-w-4xl leading-tight">
               Operating Across the{" "}
               <span className="text-brass">Real Estate Value Chain</span>
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed">
-              Started in {COMPANY_INFO.established}, Tiwani Concepts integrates{" "}
+            <p className="mt-5 text-base sm:text-lg text-gray-200 max-w-2xl leading-relaxed">
+              Tiwani Concepts integrates{" "}
               <strong className="text-white">building construction</strong>,{" "}
               <strong className="text-white">procurement</strong>, and{" "}
               <strong className="text-white">property sales</strong>—giving
@@ -217,12 +217,14 @@ export default function AboutPage() {
           <div className="lg:col-span-5 space-y-3.5 text-sm text-gray-700 bg-stone border border-sand p-6">
             <div className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-brass-dark shrink-0 mt-0.5" />
-              <span>Established {COMPANY_INFO.established}</span>
+              <span>
+                Building Construction, Procurement & Property Sales
+              </span>
             </div>
             <div className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-brass-dark shrink-0 mt-0.5" />
               <span>
-                Building Construction, Procurement & Property Sales
+                Stage-by-stage milestone documentation for local & global clients
               </span>
             </div>
             <div className="flex items-start gap-2.5">

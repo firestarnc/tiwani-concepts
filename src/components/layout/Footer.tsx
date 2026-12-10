@@ -15,10 +15,9 @@ export default function Footer() {
             </span>
           </div>
           <p className="text-sm text-gray-400 max-w-md leading-relaxed">
-            Established in {COMPANY_INFO.established}, Tiwani Concepts operates
-            across the real estate value chain—delivering building
-            construction, strategic procurement, and property sales with
-            transparent milestone documentation.
+            Tiwani Concepts operates across the real estate value
+            chain—delivering building construction, strategic procurement, and
+            property sales with transparent milestone documentation.
           </p>
           <p className="text-xs uppercase tracking-widest text-brass font-semibold">
             Building Construction • Procurement • Property Sales
@@ -99,10 +98,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-          <p>
-            © {new Date().getFullYear()} Tiwani Concepts. Established{" "}
-            {COMPANY_INFO.established}. All rights reserved.
-          </p>
+          <p>© {new Date().getFullYear()} Tiwani Concepts. All rights reserved.</p>
           <p>Service-Area Real Estate & Construction Operations</p>
         </div>
       </div>

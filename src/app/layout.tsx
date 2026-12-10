@@ -18,6 +18,13 @@ const inter = Inter({
   display: "swap",
 });
 
+const R2_BASE =
+  process.env.NEXT_PUBLIC_R2_PUBLIC_URL?.replace(/\/$/, "") ||
+  "https://pub-xxxxxxxxxxxxxxxx.r2.dev";
+
+// Exact case-sensitive R2 key inside tiwani_images
+const OG_IMAGE_URL = `${R2_BASE}/tiwani_images/Opengraph.jpg`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://tiwaniconcepts.com"),
   title: {
@@ -26,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Tiwani Concepts",
   },
   description:
-    "Founded in December 2024, Tiwani Concepts specializes across the real estate value chain: building construction, procurement, and property sales in Lagos, Nigeria and worldwide.",
+    "Tiwani Concepts specializes across the real estate value chain: building construction, procurement, and property sales in Lagos, Nigeria and worldwide.",
   keywords: [
     "Tiwani Concepts",
     "tiwaniconcepts",
@@ -44,17 +51,27 @@ export const metadata: Metadata = {
     title:
       "Tiwani Concepts | Building Construction, Procurement & Property Sales",
     description:
-      "Specializing in building construction, procurement, and property sales since December 2024.",
+      "Specializing in building construction, procurement, and property sales across Lagos, Nigeria and worldwide.",
     url: "https://tiwaniconcepts.com",
     siteName: "Tiwani Concepts",
+    locale: "en_NG",
     type: "website",
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Tiwani Concepts — Real Estate Value Chain & AVO Residences",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title:
       "Tiwani Concepts | Building Construction, Procurement & Property Sales",
     description:
-      "Building construction, procurement, and property sales by Tiwani Concepts (Est. December 2024).",
+      "Building construction, procurement, and property sales by Tiwani Concepts.",
+    images: [OG_IMAGE_URL],
   },
   robots: {
     index: true,
@@ -67,6 +84,7 @@ const organizationJsonLd = {
   "@type": ["Organization", "RealEstateAgent", "GeneralContractor"],
   name: COMPANY_INFO.name,
   url: COMPANY_INFO.domain,
+  image: OG_IMAGE_URL,
   foundingDate: "2024-12",
   telephone: "+2348028355738",
   email: COMPANY_INFO.email,
@@ -76,7 +94,7 @@ const organizationJsonLd = {
     { "@type": "Place", name: "Worldwide" },
   ],
   description:
-    "Founded in December 2024, Tiwani Concepts specializes in the real estate value chain: building construction, procurement, and property sales.",
+    "Tiwani Concepts specializes in the real estate value chain: building construction, procurement, and property sales.",
 };
 
 export default function RootLayout({

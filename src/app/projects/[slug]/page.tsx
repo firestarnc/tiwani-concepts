@@ -12,6 +12,7 @@ import {
   Activity,
 } from "lucide-react";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
+import ProjectMediaGallery from "@/components/projects/ProjectMediaGallery";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -193,39 +194,10 @@ async function ProjectDetailContent({
             </div>
 
             {project.media && project.media.length > 0 && (
-              <div className="pt-6 border-t border-sand space-y-6">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-brass-dark">
-                    Site Documentation
-                  </p>
-                  <h3 className="font-display text-xl font-bold text-obsidian mt-1">
-                    Construction Stages & Progress Views
-                  </h3>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {project.media.map((item) => (
-                    <figure
-                      key={item.id}
-                      className="bg-white border border-sand overflow-hidden"
-                    >
-                      <img
-                        src={item.url}
-                        alt={item.caption || `${project.title} — ${item.stage}`}
-                        className="w-full h-56 object-cover"
-                      />
-                      <figcaption className="p-4 flex items-center justify-between gap-2 text-xs">
-                        <span className="text-gray-700">
-                          {item.caption || project.title}
-                        </span>
-                        <span className="bg-stone border border-sand px-2.5 py-1 font-semibold uppercase tracking-wider text-obsidian shrink-0">
-                          {item.stage}
-                        </span>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </div>
+              <ProjectMediaGallery
+                projectTitle={project.title}
+                media={project.media}
+              />
             )}
           </div>
 

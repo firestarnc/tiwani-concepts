@@ -20,17 +20,27 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="bg-stone text-obsidian">
-      {/* Header */}
-      <section className="bg-obsidian text-white border-b border-white/10 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Header with R2 Cover */}
+      <section className="relative bg-obsidian text-white border-b border-white/10 py-20 overflow-hidden">
+        <img
+          src={`${process.env.NEXT_PUBLIC_R2_PUBLIC_URL?.replace(/\/$/, "")}/tiwani_images/7.jpg`}
+          alt="Tiwani Concepts Consultations"
+          className="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/85 to-obsidian/70"
+        />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ArchitecturalReveal>
             <p className="text-xs font-semibold uppercase tracking-widest text-brass">
-              Direct Engagement • Est. {COMPANY_INFO.established}
+              Direct Engagement
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold mt-2">
               Start a Conversation With Tiwani Concepts
             </h1>
-            <p className="mt-4 text-base text-gray-300 max-w-2xl leading-relaxed">
+            <p className="mt-4 text-base text-gray-200 max-w-2xl leading-relaxed">
               Whether you are inquiring about AVO Residences, building
               construction, material procurement, or property sales, reach out
               by phone, WhatsApp, or the inquiry form below.
