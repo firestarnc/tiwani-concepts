@@ -4,6 +4,7 @@ import SmoothScroll from "@/components/motion/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { COMPANY_INFO } from "@/lib/company";
+import TawkChat from "@/components/chat/TawkChat";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -110,6 +111,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </SmoothScroll>
+        <TawkChat />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
