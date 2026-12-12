@@ -18,13 +18,21 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md text-white border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Brand Wordmark */}
-        <Link href="/" className="flex items-center gap-3 shrink-0">
-          <span className="w-3 h-3 bg-brass inline-block" />
-          <span className="font-display text-lg sm:text-xl font-bold tracking-wider uppercase">
-            Tiwani <span className="text-brass">Concepts</span>
-          </span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 md:h-24 flex items-center justify-between gap-4">
+        {/* Brand Logo Mark */}
+        <Link
+          href="/"
+          className="z-50 relative flex items-center shrink-0"
+          aria-label="Tiwani Concepts"
+        >
+          <div className="relative h-20 w-20 md:h-28 md:w-28 translate-y-2 overflow-visible flex items-center justify-start">
+            <img
+              src="/images/logo.png"
+              alt="Tiwani Concepts"
+              style={{ transform: "scale(2.1)", transformOrigin: "left center" }}
+              className="w-full h-full object-contain"
+            />
+          </div>
         </Link>
 
         {/* Desktop Nav */}
