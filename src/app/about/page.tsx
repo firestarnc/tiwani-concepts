@@ -186,13 +186,12 @@ export default function AboutPage() {
               Service-Area Operations
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-obsidian">
-              Direct Access Without Public Storefront Clutter
+              Direct Access 
             </h2>
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
               Tiwani Concepts operates as a service-area real estate and
               construction firm. Site inspections, procurement consultations,
-              and property viewings are scheduled directly by appointment—never
-              exposing private residential addresses online.
+              and property viewings are scheduled directly by appointment
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <a
@@ -230,7 +229,7 @@ export default function AboutPage() {
             <div className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-brass-dark shrink-0 mt-0.5" />
               <span>
-                Service-area coverage with no exposed private street address
+                Service-area coverage 
               </span>
             </div>
           </div>

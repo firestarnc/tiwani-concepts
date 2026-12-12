@@ -193,7 +193,7 @@ export default async function HomePage() {
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-300">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-brass" />
-                Service-Area Operations (No Public Storefront)
+                Service-Area Operations 
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-brass" />
