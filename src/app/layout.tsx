@@ -93,6 +93,7 @@ const organizationJsonLd = {
   "@type": ["Organization", "RealEstateAgent", "GeneralContractor"],
   name: COMPANY_INFO.name,
   url: COMPANY_INFO.domain,
+  logo: "https://tiwaniconcepts.com/images/logo.png",
   image: OG_IMAGE_URL,
   foundingDate: "2024-12",
   telephone: "+2348028355738",
