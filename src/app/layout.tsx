@@ -35,6 +35,14 @@ export const metadata: Metadata = {
   },
   description:
     "Tiwani Concepts specializes across the real estate value chain: building construction, procurement, and property sales in Lagos, Nigeria and worldwide.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=2", type: "image/x-icon" },
+      { url: "/images/logo.png", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/images/logo.png",
+  },
   keywords: [
     "Tiwani Concepts",
     "tiwaniconcepts",
