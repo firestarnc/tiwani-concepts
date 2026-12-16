@@ -104,7 +104,7 @@ const AVO_R2_MEDIA: ProjectMediaItem[] = [
   // Videos inside tiwani_vidoes (video1.webm – video6.webm)
   {
     id: "avo-vid-1",
-    url: `${R2_BASE}/tiwani_vidoes/video1.webm`,
+    url: `${R2_BASE}/tiwani_videos/video1.webm`,
     caption: "AVO Residences — Site & Development Walkthrough I",
     stage: "Structural",
     sort_order: 9,
@@ -113,7 +113,7 @@ const AVO_R2_MEDIA: ProjectMediaItem[] = [
   },
   {
     id: "avo-vid-2",
-    url: `${R2_BASE}/tiwani_vidoes/video2.webm`,
+    url: `${R2_BASE}/tiwani_videos/video2.webm`,
     caption: "AVO Residences — Site & Development Walkthrough II",
     stage: "Structural",
     sort_order: 10,
@@ -122,7 +122,7 @@ const AVO_R2_MEDIA: ProjectMediaItem[] = [
   },
   {
     id: "avo-vid-3",
-    url: `${R2_BASE}/tiwani_vidoes/video3.webm`,
+    url: `${R2_BASE}/tiwani_videos/video3.webm`,
     caption: "AVO Residences — Construction Progress Update III",
     stage: "Structural",
     sort_order: 11,
@@ -131,7 +131,7 @@ const AVO_R2_MEDIA: ProjectMediaItem[] = [
   },
   {
     id: "avo-vid-4",
-    url: `${R2_BASE}/tiwani_vidoes/video4.webm`,
+    url: `${R2_BASE}/tiwani_videos/video4.webm`,
     caption: "AVO Residences — Construction Progress Update IV",
     stage: "Finishing",
     sort_order: 12,
@@ -140,7 +140,7 @@ const AVO_R2_MEDIA: ProjectMediaItem[] = [
   },
   {
     id: "avo-vid-5",
-    url: `${R2_BASE}/tiwani_vidoes/video5.webm`,
+    url: `${R2_BASE}/tiwani_videos/video5.webm`,
     caption: "AVO Residences — Interior & Structural Walkthrough V",
     stage: "Finishing",
     sort_order: 13,
@@ -149,7 +149,7 @@ const AVO_R2_MEDIA: ProjectMediaItem[] = [
   },
   {
     id: "avo-vid-6",
-    url: `${R2_BASE}/tiwani_vidoes/video6.webm`,
+    url: `${R2_BASE}/tiwani_videos/video6.webm`,
     caption: "AVO Residences — Interior & Structural Walkthrough VI",
     stage: "Finishing",
     sort_order: 14,
